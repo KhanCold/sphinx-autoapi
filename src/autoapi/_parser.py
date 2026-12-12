@@ -445,6 +445,8 @@ class Parser:
             "to_line_no": node.tolineno,
             "annotation": "TypeAlias",
         }
+        if node.type_params:
+            data["type_params"] = _astroid_utils.get_type_params_info(node.type_params)
 
         return [data]
 

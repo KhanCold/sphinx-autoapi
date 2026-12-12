@@ -358,6 +358,9 @@ class PythonData(PythonObject):
         or annotation comment was not given.
         """
 
+        self.type_params: str = _format_args(self.obj.get("type_params", []))
+        """The formatted :pep:`695` type parameters of the alias, if present."""
+
     def is_type_alias(self):
         return self.annotation in (
             "TypeAlias",
